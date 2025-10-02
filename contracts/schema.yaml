@@ -1,0 +1,74 @@
+# Data Contract para Noticias Extraídas por Web Scraping
+contract:
+  name: "noticias_scraping"
+  version: "1.0"
+  description: "Contrato de datos para noticias extraídas de El Universal"
+
+dataset:
+  name: "noticias"
+  format: "jsonl"
+  location: "data/raw/noticias.jsonl"
+
+fields:
+  - name: id
+    type: string
+    description: "Identificador único generado mediante hash MD5"
+    required: true
+    unique: true
+    constraints:
+      - length: 12
+      - pattern: "^[a-f0-9]{12}$"
+
+  - name: titulo
+    type: string
+    description: "Título completo de la noticia"
+    required: true
+    constraints:
+      - min_length: 10
+      - max_length: 500
+
+  - name: fecha
+    type: date
+    description: "Fecha de publicación"
+    format: "YYYY-MM-DD"
+    required: false
+
+  - name: url
+    type: string
+    description: "URL completa del artículo"
+    required: true
+    unique: true
+    constraints:
+      - format: "url"
+      - domain_pattern: ".*eluniversal\.com\.mx.*"
+
+  - name: fuente
+    type: string
+    description: "Nombre del sitio web fuente"
+    required: true
+    constraints:
+      - enum: ["El Universal"]
+
+  - name: autor
+    type: string
+    description: "Nombre del autor o periodista"
+    required: false
+
+  - name: capturado_ts
+    type: timestamp
+    description: "Timestamp UTC de captura"
+    format: "ISO 8601 with timezone"
+    required: true
+
+data_quality:
+  completeness:
+    id: 100%
+    titulo: 100%
+    url: 100%
+    fuente: 100%
+    capturado_ts: 100%
+    autor: 30%  # Muchos sitios no muestran autor claramente
+
+  uniqueness:
+    id: 100%
+    url: 100%

@@ -1,0 +1,101 @@
+{
+  "name": "online_retail_clean",
+  "version": "1.0.0",
+  "description": "Dataset limpio de transacciones de e-commerce",
+  "owner": "Data Engineering Team",
+  "columns": {
+    "Invoice": {
+      "type": "string",
+      "description": "N\u00famero de factura \u00fanico",
+      "nullable": false,
+      "constraints": {
+        "pattern": "^[0-9]+$",
+        "min_length": 6,
+        "max_length": 6
+      }
+    },
+    "InvoiceDate": {
+      "type": "datetime",
+      "description": "Fecha y hora de la transacci\u00f3n",
+      "nullable": false,
+      "constraints": {
+        "min": "2009-12-01",
+        "max": "2011-12-31"
+      }
+    },
+    "StockCode": {
+      "type": "string",
+      "description": "C\u00f3digo del producto",
+      "nullable": false,
+      "constraints": {
+        "min_length": 5,
+        "max_length": 12
+      }
+    },
+    "Description": {
+      "type": "string",
+      "description": "Descripci\u00f3n del producto",
+      "nullable": true,
+      "constraints": {
+        "max_length": 500
+      }
+    },
+    "Quantity": {
+      "type": "integer",
+      "description": "Cantidad de productos en la transacci\u00f3n",
+      "nullable": false,
+      "constraints": {
+        "min": -80995,
+        "max": 80995
+      }
+    },
+    "Price": {
+      "type": "float",
+      "description": "Precio unitario del producto",
+      "nullable": false,
+      "constraints": {
+        "min": 0.0,
+        "format": "decimal(10,2)"
+      }
+    },
+    "Customer ID": {
+      "type": "float",
+      "description": "ID \u00fanico del cliente",
+      "nullable": true,
+      "constraints": {
+        "unique": true,
+        "min": 12346,
+        "max": 18287
+      }
+    },
+    "Country": {
+      "type": "string",
+      "description": "Pa\u00eds del cliente",
+      "nullable": false,
+      "constraints": {
+        "enum": [
+          "United Kingdom",
+          "Germany",
+          "France",
+          "Spain",
+          "Others"
+        ]
+      }
+    },
+    "TotalPrice": {
+      "type": "float",
+      "description": "Precio total calculado (Quantity * Price)",
+      "nullable": false,
+      "constraints": {
+        "min": -168469.6,
+        "format": "decimal(12,2)"
+      }
+    }
+  },
+  "quality_rules": [
+    "No duplicados exactos",
+    "InvoiceDate debe estar dentro del rango especificado",
+    "Price debe ser >= 0 para transacciones normales",
+    "TotalPrice debe ser igual a Quantity * Price"
+  ]
+}
